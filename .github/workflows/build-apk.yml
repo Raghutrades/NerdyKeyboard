@@ -18,11 +18,10 @@ jobs:
           gradle-version: 8.9
       - name: Build release APK
         run: |
-          S=$(find . -name settings.gradle.kts -not -path './.git/*' | head -1)
-          echo "Found: $S"
-          cd "$(dirname "$S")"
+          unzip -q NerdyKeyboard-source.zip -d src
+          cd src/NerdyKeyboard
           gradle assembleRelease --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: NerdyKeyboard-apk
-          path: "**/build/outputs/apk/release/app-release.apk"
+          path: src/NerdyKeyboard/app/build/outputs/apk/release/app-release.apk
